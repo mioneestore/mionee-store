@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ · mionee Premium Store</title>
+<meta name="description" content="Pertanyaan umum, beda sharing dan private, arti istilah paket, dan detail paket tiap aplikasi di mionee.">
+<meta name="theme-color" content="#2b1d14">
+<meta property="og:image" content="logo.jpg">
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<script>try{var t=localStorage.getItem("mn-theme");if(!t){var h=new Date().getHours();t=(h>=18||h<6)?"night":"day"}document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Rammetto+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hdr"></header>
+<main>
+<section class="pagehead band">
+ <div class="sky" aria-hidden="true"><i class="st" style="top:18%;left:8%;--s:10px"></i><i class="st" style="top:30%;left:62%;--s:12px;--d:1.4s"></i><i class="st" style="top:12%;left:86%;--s:8px;--d:2.2s"></i><i class="dot" style="top:50%;left:30%"></i><i class="dot" style="top:22%;left:44%;--d:1s"></i><i class="dot" style="top:58%;left:78%;--d:2s"></i></div>
+ <div class="wrap"><h1>Pertanyaan umum</h1><p>Semua yang sering ditanyain sebelum order, dari beda sharing dan private sampai isi paket tiap aplikasi.</p></div>
+ <svg class="cloud" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90c90-30 170-20 230 10 70-50 190-50 250 0 80-40 180-40 250 0 70-45 190-45 260 0 70-35 170-35 240 0 70-30 150-30 210 0V120H0z"/></svg>
+</section>
+
+<section class="band" style="padding-top:clamp(16px,2.5vw,32px)"><div class="wrap">
+ <div class="faqnav"><a class="chip" href="#umum">Umum</a><a class="chip" href="#sharing">Sharing vs private</a><a class="chip" href="#istilah">Istilah paket</a><a class="chip" href="#detail">Detail tiap aplikasi</a><a class="chip" href="#tanya">Tanya admin</a></div>
+
+ <div class="faqgroup" id="umum">
+  <h2>Umum</h2>
+  <div id="faqUmum"></div>
+ </div>
+
+ <div class="faqgroup" id="sharing">
+  <h2>Sharing atau private?</h2>
+  <p class="lead">Dua jenis paket yang paling sering ada. Pilih sesuai kebutuhanmu.</p>
+  <div class="vs">
+   <div class="card"><h3>Sharing</h3><p>Satu akun dipakai bareng beberapa orang. Kamu dapat satu profil sendiri.</p>
+    <ul><li>Paling hemat</li><li>Cocok buat pemakaian pribadi di 1 perangkat</li><li>Jangan ubah email, password, atau profil orang lain</li></ul></div>
+   <div class="card"><h3>Private</h3><p>Satu akun penuh khusus buat kamu, nggak dibagi dengan orang lain.</p>
+    <ul><li>Lebih bebas dipakai</li><li>Bisa di lebih banyak perangkat</li><li>Harga lebih tinggi dari sharing</li></ul></div>
+  </div>
+ </div>
+
+ <div class="faqgroup" id="istilah">
+  <h2>Arti istilah paket</h2>
+  <p class="lead">Ketemu tulisan aneh di pilihan paket? Ini artinya.</p>
+  <div id="faqIstilah"></div>
+ </div>
+
+ <div class="faqgroup" id="detail">
+  <h2>Detail paket tiap aplikasi</h2>
+  <p class="lead">Semua paket, harga, dan keterangannya. Klik nama aplikasi untuk membuka.</p>
+  <div id="faqDetail"><div class="empty">Memuat…</div></div>
+ </div>
+
+ <div class="faqgroup two" id="tanya">
+  <div><h2>Masih ada pertanyaan?</h2><p class="lead">Tulis pertanyaanmu, nanti langsung terkirim ke WhatsApp admin. Dibalas di jam operasional 08.00–22.00 WIB.</p></div>
+  <form class="card f" id="fTanya" onsubmit="return false">
+   <label id="lTopik" style="margin-top:0">Topik</label>
+   <div class="opts" id="tTopik" role="group" aria-labelledby="lTopik"><button type="button" class="opt" aria-pressed="true">Stok</button><button type="button" class="opt" aria-pressed="false">Paket</button><button type="button" class="opt" aria-pressed="false">Garansi</button><button type="button" class="opt" aria-pressed="false">Pembayaran</button><button type="button" class="opt" aria-pressed="false">Lainnya</button></div>
+   <label for="tNama">Nama (opsional)</label><input id="tNama" autocomplete="name">
+   <label for="tIsi">Pertanyaanmu</label><textarea id="tIsi" placeholder="Contoh: Spotify kapan ready lagi?"></textarea>
+   <a class="btn wa" id="sendTanya" href="#" target="_blank" rel="noopener" aria-disabled="true">Tanya lewat WhatsApp</a>
+  </form>
+ </div>
+</div></section>
+</main>
+<footer id="ftr"></footer>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+/* ===== Atur isi FAQ di sini. Baris dengan jawaban kosong ("") tidak ditampilkan. ===== */
+const FAQ_UMUM=[
+ ["Akunnya aman nggak?","Aman. mionee sudah jualan sejak 2020, dan setiap paket punya garansi sesuai keterangannya. Kalau ada kendala, tinggal klaim lewat halaman Garansi."],
+ ["Berapa lama akun dikirim?","Biasanya 1–30 menit setelah pembayaran diterima, di jam operasional 08.00–22.00 WIB. Paling lama 1×24 jam."],
+ ["Bayarnya pakai apa?","QRIS, GoPay, ShopeePay, SeaBank, BCA, Mandiri, atau BRI. Detail pembayaran dikirim admin setelah stok dikonfirmasi."],
+ ["Harus bayar dulu sebelum stok dicek?","Nggak. Kirim pesanan dulu lewat WhatsApp, admin cek stok, baru kamu bayar."],
+ ["Kode order buat apa?","Untuk melacak pesananmu. Sebutkan kode ini kalau mau tanya status order atau klaim garansi."],
+ ["Kalau stok kosong gimana?","Tombolnya tidak bisa ditekan. Tanyakan lewat formulir di bawah kapan stok masuk lagi, atau pilih paket lain."]
+];
+const ISTILAH=[
+ ["Sharing","Satu akun dipakai bareng beberapa orang. Kamu dapat satu profil sendiri."],
+ ["Private","Satu akun penuh khusus buat kamu sendiri."],
+ ["Angka user (contoh: 4 user, 8 user)","Jumlah orang yang berbagi satu akun sharing. Makin sedikit user, makin lega pemakaiannya."],
+ ["Anti limit",""],
+ ["Akun kamu","Paket premium dipasang ke akun milikmu sendiri, biasanya lewat undangan (invite) ke email kamu."],
+ ["Akun mionee","Kamu dikasih akun dari mionee untuk dipakai. Tinggal login dengan data yang dikirim admin."],
+ ["Invite","Kamu diundang masuk ke paket premium lewat email akunmu sendiri."],
+ ["Member",""],
+ ["Head",""],
+ ["Education",""],
+ ["Individual",""],
+ ["Jasa bayar / link",""]
+];
+/* ================================================================================ */
+const acc=(q,a)=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`;
+$("faqUmum").innerHTML=FAQ_UMUM.filter(r=>r[1]).map(r=>acc(r[0],r[1])).join("");
+$("faqIstilah").innerHTML=ISTILAH.filter(r=>r[1]).map(r=>acc(r[0],r[1])).join("");
+loadProducts(ps=>{
+ $("faqDetail").innerHTML=ps.map(p=>`<details id="app-${esc(p.app.toLowerCase().replace(/[^a-z0-9]+/g,"-"))}"><summary><span class="appsum"><span class="badge" style="background:${esc(p.color)}">${esc(p.app[0])}</span>${esc(p.app)}</span></summary><div>
+  ${p.info?`<p style="padding:0 0 10px">${esc(p.info)}</p>`:""}
+  <ul class="pk">${p.vars.map(v=>`<li><span>${esc([v.tipe,v.paket,v.dur].filter(Boolean).join(" · "))}${v.gar?`<small>${esc(v.gar)}</small>`:""}${v.ok?"":"<small>Stok kosong</small>"}</span><b>${rp(v.r)}</b></li>`).join("")}</ul>
+  <p style="padding:10px 0 0"><a href="/pricelist?app=${encodeURIComponent(p.app)}">Order ${esc(p.app)} →</a></p></div></details>`).join("");
+ if(location.hash){const el=document.querySelector(location.hash);if(el){if(el.tagName==="DETAILS")el.open=true;el.scrollIntoView()}}
+});
+function tanya(){const isi=$("tIsi").value.trim();
+ const msg=[CFG.KEY.tanya,`Topik: ${[...$("tTopik").querySelectorAll('.opt[aria-pressed=true]')].map(b=>b.textContent)[0]||"Lainnya"}`,`Nama: ${$("tNama").value.trim()||"-"}`,`Pertanyaan: ${isi}`].join("\n");
+ setLink($("sendTanya"),!!isi,msg)}
+$("tTopik").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;$("tTopik").querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",x===b));tanya()});
+["tNama","tIsi"].forEach(id=>$(id).addEventListener("input",tanya));
+$("tNama").value=store.get("mn-nama","");tanya();
+</script>
+</body>
+</html>

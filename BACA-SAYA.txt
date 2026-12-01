@@ -1,0 +1,2 @@
+Taruh screenshot testimoni di folder ini (contoh: netflix-1.jpg),
+lalu daftarkan di common.js bagian TESTIMONI.

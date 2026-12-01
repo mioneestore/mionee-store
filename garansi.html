@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garansi · mionee Premium Store</title>
+<meta name="description" content="Syarat dan garansi akun premium mionee, plus formulir klaim garansi lewat WhatsApp.">
+<meta name="theme-color" content="#2b1d14">
+<meta property="og:image" content="logo.jpg">
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<script>try{var t=localStorage.getItem("mn-theme");if(!t){var h=new Date().getHours();t=(h>=18||h<6)?"night":"day"}document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Rammetto+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hdr"></header>
+<main>
+<section class="pagehead band">
+ <div class="sky" aria-hidden="true"><i class="st" style="top:18%;left:8%;--s:10px"></i><i class="st" style="top:30%;left:62%;--s:12px;--d:1.4s"></i><i class="st" style="top:12%;left:86%;--s:8px;--d:2.2s"></i><i class="dot" style="top:50%;left:30%"></i><i class="dot" style="top:22%;left:44%;--d:1s"></i><i class="dot" style="top:58%;left:78%;--d:2s"></i></div>
+ <div class="wrap"><h1>Syarat & garansi</h1><p>Biar sama-sama tenang. Baca sebentar sebelum order, dan pakai formulir di bawah kalau akunmu bermasalah.</p></div>
+ <svg class="cloud" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90c90-30 170-20 230 10 70-50 190-50 250 0 80-40 180-40 250 0 70-45 190-45 260 0 70-35 170-35 240 0 70-30 150-30 210 0V120H0z"/></svg>
+</section>
+
+<section class="band"><div class="wrap two">
+ <div>
+  <h2>Syarat</h2>
+  <ul class="rules">
+   <li>Pembayaran dilakukan setelah stok dikonfirmasi admin.</li>
+   <li>Akun dikirim lewat chat WhatsApp setelah pembayaran diterima.</li>
+   <li>Garansi berlaku sesuai keterangan di tiap paket (lihat tanda perisai di <a href="/pricelist">Pricelist</a>), selama aturan pemakaian dipatuhi.</li>
+   <li>Akun sharing tidak boleh diubah email, password, atau profil milik orang lain. Melanggar aturan ini membuat garansi hangus.</li>
+   <li>Klaim garansi disertai screenshot kendala dan kode order, diproses di jam operasional 08.00–22.00 WIB.</li>
+   <li>Harga bisa berubah sewaktu-waktu. Yang berlaku adalah harga saat order dikonfirmasi.</li>
+  </ul>
+ </div>
+ <form class="card f" id="fGaransi" onsubmit="return false">
+  <h3>Klaim garansi</h3>
+  <p>Akun bermasalah? Isi formulir ini, lalu lampirkan screenshot kendalanya di WhatsApp.</p>
+  <label for="gKode">Kode order</label><input id="gKode" placeholder="Contoh: MN-011226-4729">
+  <label for="gNama">Nama kamu</label><input id="gNama" autocomplete="name">
+  <label for="gApp">Aplikasi dan paket</label><input id="gApp" placeholder="Contoh: Netflix sharing 1 bulan">
+  <label for="gIsi">Kendalanya</label><textarea id="gIsi" placeholder="Contoh: tidak bisa login sejak tadi pagi, muncul tulisan password salah"></textarea>
+  <a class="btn wa" id="sendGaransi" href="#" target="_blank" rel="noopener" aria-disabled="true">Kirim klaim ke WhatsApp</a>
+  <p class="hint" id="hintGaransi">Isi kode order, aplikasi, dan kendala dulu.</p>
+ </form>
+</div></section>
+</main>
+<footer id="ftr"></footer>
+<script src="common.js"></script>
+<script>
+function garansi(){
+ const k=$("gKode").value.trim(),a=$("gApp").value.trim(),isi=$("gIsi").value.trim(),ok=k&&a&&isi;
+ const msg=[CFG.KEY.garansi,`Kode order: ${k}`,`Nama: ${$("gNama").value.trim()||"-"}`,`Aplikasi/paket: ${a}`,`Kendala: ${isi}`,"","Bukti kendala: (screenshot aku lampirkan setelah pesan ini)"].join("\n");
+ setLink($("sendGaransi"),ok,msg);$("hintGaransi").textContent=ok?"WhatsApp akan terbuka. Setelah terkirim, lampirkan screenshot kendalanya.":"Isi kode order, aplikasi, dan kendala dulu.";
+}
+["gKode","gNama","gApp","gIsi"].forEach(id=>$(id).addEventListener("input",garansi));
+$("gKode").value=store.get("mn-last-kode","");$("gNama").value=store.get("mn-nama","");
+garansi();
+</script>
+</body>
+</html>
