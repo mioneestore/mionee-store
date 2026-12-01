@@ -84,9 +84,18 @@ Cart.save();
 /* ---------- data pricelist ---------- */
 const CAT_ORDER = ["Streaming", "Musik", "AI", "Desain & Editing", "Belajar & Produktivitas"];
 const TIPE_ORDER = ["sharing", "private", "individual", "member", "education", "head", "invite", "akun kamu", "akun mionee", "jasa bayar / link"];
-const COLS = { label: "label", app: "aplikasi", cat: "kategori", tipe: "tipe", paket: "paket", dur: "durasi", r: "harga", gar: "garansi", stok: "stok", info: "info aplikasi", warna: "warna" };
+const COLS = { label: "label", app: "aplikasi", cat: "kategori", tipe: "tipe", paket: "paket", dur: "durasi", r: "harga", gar: "garansi", stok: "stok", info: "info aplikasi", pinfo: "info paket", warna: "warna" };
 function days(d) { d = String(d || "").toLowerCase(); if (d.includes("lifetime")) return 99999; const m = d.match(/(\d+)\s*(hari|day|minggu|bulan|month|tahun|year)/); if (!m) return 0; return +m[1] * ({ hari: 1, day: 1, minggu: 7, bulan: 30, month: 30, tahun: 365, year: 365 }[m[2]]); }
 const rank = (arr, v) => { const i = arr.indexOf(v); return i < 0 ? 99 : i; };
+/* Info otomatis kalau kolom "Info paket" kosong (berdasarkan Tipe). Tipe yang tidak ada di sini dibiarkan kosong. */
+const INFO_TIPE = {
+  "sharing": "Akun dipakai bareng, kamu dapat 1 profil sendiri.",
+  "private": "Akun penuh khusus buat kamu sendiri.",
+  "invite": "Dipasang ke akun milikmu sendiri lewat undangan email.",
+  "akun kamu": "Dipasang ke akun milikmu sendiri lewat undangan email.",
+  "akun mionee": "Kamu dapat akun dari mionee, tinggal login.",
+  "head": "Kamu jadi head (pemilik) paket, bisa invite email lain jadi premium."
+};
 const vLabel = v => [v.paket, v.dur].filter(Boolean).join(" · ") || v.tipe || "Paket";
 const vName = v => [v.tipe, v.paket, v.dur].filter(Boolean).join(", ");
 function group(DATA) {
@@ -98,7 +107,7 @@ function group(DATA) {
     const app = g(row, "app"), r = +g(row, "r").replace(/[^\d]/g, "") || 0; if (!app || !r) return;
     if (!m.has(app)) m.set(app, { app, cat: g(row, "cat") || "Lainnya", color: "", info: "", label: "", vars: [] });
     const p = m.get(app); if (!p.label && g(row, "label")) p.label = g(row, "label"); if (!p.color && g(row, "warna")) p.color = g(row, "warna"); if (!p.info && g(row, "info")) p.info = g(row, "info");
-    p.vars.push({ tipe: g(row, "tipe"), paket: g(row, "paket"), dur: g(row, "dur"), r, gar: g(row, "gar"), ok: g(row, "stok").toLowerCase() !== "kosong", n: n++ });
+    p.vars.push({ tipe: g(row, "tipe"), paket: g(row, "paket"), dur: g(row, "dur"), r, gar: g(row, "gar"), pinfo: g(row, "pinfo") || INFO_TIPE[g(row, "tipe").toLowerCase()] || "", ok: g(row, "stok").toLowerCase() !== "kosong", n: n++ });
   });
   const products = [...m.values()];
   products.forEach(p => {

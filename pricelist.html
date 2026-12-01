@@ -55,6 +55,13 @@
 </main>
 <footer id="ftr"></footer>
 <button class="fab" id="fab" hidden>Lihat keranjang</button>
+<dialog class="sheet" id="detail" aria-labelledby="dTitle"><div class="sheet-in">
+ <div class="sheet-top"><div class="dhead" id="dHead"></div><button type="button" class="x" id="dX" aria-label="Tutup">×</button></div>
+ <p class="dinfo" id="dInfo"></p>
+ <h4>Pilihan paket</h4>
+ <ul class="dlist" id="dList"></ul>
+ <p class="hint" style="color:var(--soft)">Masih bingung? Baca <a href="/faq#istilah">arti istilah paket</a> atau <a data-wa href="#">tanya admin</a>.</p>
+</div></dialog>
 <script src="data.js"></script>
 <script src="common.js"></script>
 <script>
@@ -76,8 +83,9 @@ function render(){
     <span class="stock ${v.ok?"ok":"no"}">${v.ok?"Ready":"Kosong"}</span></div>
    <label class="sel"><span>${one?"Paket":"Pilih dari "+p.vars.length+" paket"}</span><select aria-label="Paket ${esc(p.app)}" ${one?"disabled":""}>${options(p)}</select></label>
    <div class="price"><span>Harga</span><b>${rp(v.r)}</b></div>
+   <p class="pinfo" ${v.pinfo?"":"hidden"}>${esc(v.pinfo)}</p>
    <p class="gar" ${v.gar?"":"hidden"}>${SHIELD}<span>${esc(v.gar)}</span></p>
-   ${p.info?`<details class="ainfo"><summary>Info produk</summary><p>${esc(p.info)}</p></details>`:""}
+   <button type="button" class="more">Lihat detail <span aria-hidden="true">›</span></button>
    <button class="add" ${v.ok?"":"disabled"}>${v.ok?"Tambah ke keranjang":"Stok kosong"}</button></article>`}).join("")
   :`<div class="empty">Belum ada aplikasi dengan kata itu. Coba kata lain atau pilih kategori Semua.</div>`;
  $("grid").querySelectorAll(".tk").forEach(el=>{const p=products[el.dataset.i];el.querySelector("select").value=Math.max(0,p.vars.findIndex(v=>v.ok))});
@@ -86,6 +94,7 @@ function card(el){
  const p=products[el.dataset.i],v=p.vars[el.querySelector("select").value];
  el.querySelector(".price b").textContent=rp(v.r);
  const g=el.querySelector(".gar");g.hidden=!v.gar;g.querySelector("span").textContent=v.gar;
+ const pi=el.querySelector(".pinfo");pi.hidden=!v.pinfo;pi.textContent=v.pinfo;
  const s=el.querySelector(".stock");s.className="stock "+(v.ok?"ok":"no");s.textContent=v.ok?"Ready":"Kosong";
  const b=el.querySelector(".add");b.disabled=!v.ok;b.textContent=v.ok?"Tambah ke keranjang":"Stok kosong";
 }
@@ -105,6 +114,17 @@ function drawCart(){
 $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
 $("q").addEventListener("input",render);
 $("grid").addEventListener("change",e=>{const el=e.target.closest(".tk");if(el)card(el)});
+$("grid").addEventListener("click",e=>{const m=e.target.closest(".more");if(m){openDetail(+m.closest(".tk").dataset.i);return}});
+function openDetail(i){const p=products[i];
+ $("dHead").innerHTML=`<span class="badge" style="background:${esc(p.color)}">${esc(p.app[0])}</span><div><h3 id="dTitle">${esc(p.app)}</h3><div class="tk-cat">${esc(p.cat)} · ${p.vars.length} paket · mulai ${rp(p.min)}</div></div>`;
+ $("dInfo").hidden=!p.info;$("dInfo").textContent=p.info;
+ $("dList").innerHTML=p.vars.map((v,j)=>`<li><div><b>${esc(vName(v)||"Paket")}</b>${v.pinfo?`<p>${esc(v.pinfo)}</p>`:""}${v.gar?`<span class="g">${SHIELD} ${esc(v.gar)}</span>`:""}</div>
+  <div class="r"><b>${rp(v.r)}</b><button type="button" data-j="${j}" ${v.ok?"":"disabled"}>${v.ok?"Tambah":"Kosong"}</button></div></li>`).join("");
+ $("dList").dataset.i=i;$("detail").showModal()}
+$("dList").addEventListener("click",e=>{const b=e.target.closest("button[data-j]");if(!b||b.disabled)return;const p=products[$("dList").dataset.i],v=p.vars[b.dataset.j];
+ Cart.add(p.app,vName(v),v.r);drawCart();b.textContent="✓ Masuk";setTimeout(()=>b.textContent="Tambah",1200);toast(p.app+" ("+vName(v)+") masuk keranjang")});
+$("dX").addEventListener("click",()=>$("detail").close());
+$("detail").addEventListener("click",e=>{if(e.target===$("detail"))$("detail").close()});
 $("grid").addEventListener("click",e=>{const b=e.target.closest(".add");if(!b||b.disabled)return;const el=b.closest(".tk"),p=products[el.dataset.i],v=p.vars[el.querySelector("select").value];
  Cart.add(p.app,vName(v),v.r);
  b.textContent="Masuk keranjang ✓";const s=document.createElement("span");s.className="burst";b.appendChild(s);setTimeout(()=>{s.remove();card(el)},900);drawCart()});
